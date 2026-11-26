@@ -1,0 +1,263 @@
+{
+  "month": "Desembre",
+  "month_number": 12,
+  "year": 2026,
+  "source": "pdf_text",
+  "date_offset_confidence": 1.0,
+  "days": [
+    {
+      "date": 1,
+      "weekday": "Dimarts",
+      "holiday": false,
+      "items": [
+        "CREMA DE CARBASSA",
+        "PASTÌS DE LLENTIES I AMANIDA",
+        "IOGURT(7)"
+      ],
+      "allergens": [
+        7
+      ],
+      "raw_text": "CREMA DE CARBASSA. PASTÌS DE LLENTIES I AMANIDA. IOGURT(7)."
+    },
+    {
+      "date": 2,
+      "weekday": "Dimecres",
+      "holiday": false,
+      "items": [
+        "PASTA INTEGRAL AMB SALSA DE VERDURES (1-9)",
+        "PEIX AL FORN AL GUST DEL XEF (4 ) I PASTANAGA RALLADA",
+        "FRUITA"
+      ],
+      "allergens": [
+        4
+      ],
+      "raw_text": "PASTA INTEGRAL AMB SALSA DE VERDURES (1-9). PEIX AL FORN AL GUST DEL XEF (4 ) I PASTANAGA RALLADA. FRUITA."
+    },
+    {
+      "date": 3,
+      "weekday": "Dijous",
+      "holiday": false,
+      "items": [
+        "AMANIDA CIGRONS (7-3)",
+        "ARRÒS DE VERDURES I AMANIDA",
+        "FRUITA"
+      ],
+      "allergens": [],
+      "raw_text": "AMANIDA CIGRONS (7-3). ARRÒS DE VERDURES I AMANIDA. FRUITA."
+    },
+    {
+      "date": 4,
+      "weekday": "Divendres",
+      "holiday": false,
+      "items": [
+        "CALDO DE VERDURES (9)",
+        "BOTIFARRA AMB MONGETES SEQUES",
+        "FRUITA"
+      ],
+      "allergens": [
+        9
+      ],
+      "raw_text": "CALDO DE VERDURES (9). BOTIFARRA AMB MONGETES SEQUES. FRUITA."
+    },
+    {
+      "date": 7,
+      "weekday": "Dilluns",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 8,
+      "weekday": "Dimarts",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 9,
+      "weekday": "Dimecres",
+      "holiday": false,
+      "items": [
+        "CIGRONS AMB BLEDES",
+        "OUS GRATINATS (3-7) I AMANIDA",
+        "FRUITA"
+      ],
+      "allergens": [],
+      "raw_text": "CIGRONS AMB BLEDES. OUS GRATINATS (3-7) I AMANIDA . FRUITA."
+    },
+    {
+      "date": 10,
+      "weekday": "Dijous",
+      "holiday": false,
+      "items": [
+        "PATATA I VERDURA",
+        "HAMBURGUESSA DE VEDELLA I AMANIDA",
+        "IOGURT"
+      ],
+      "allergens": [],
+      "raw_text": "PATATA I VERDURA. HAMBURGUESSA DE VEDELLA I AMANIDA. IOGURT."
+    },
+    {
+      "date": 11,
+      "weekday": "Divendres",
+      "holiday": false,
+      "items": [
+        "AMANIDA DE LLENTIES CÍTRICA",
+        "PASTA AL GUST DEL XEF (1)",
+        "FRUITA"
+      ],
+      "allergens": [
+        1
+      ],
+      "raw_text": "AMANIDA DE LLENTIES CÍTRICA. PASTA AL GUST DEL XEF (1). FRUITA."
+    },
+    {
+      "date": 14,
+      "weekday": "Dilluns",
+      "holiday": false,
+      "items": [
+        "RISOTTO DE VERDURES I CARBASSA (7)",
+        "TRUITA DE PATATA AMB CEBA (3) I AMANIDA",
+        "FRUITA"
+      ],
+      "allergens": [
+        3,
+        7
+      ],
+      "raw_text": "RISOTTO DE VERDURES I CARBASSA (7). TRUITA DE PATATA AMB CEBA (3) I AMANIDA. FRUITA."
+    },
+    {
+      "date": 15,
+      "weekday": "Dimarts",
+      "holiday": false,
+      "items": [
+        "PATATA I VERDURA",
+        "POLLASTRE AL CURRY (10) I AMANIDA",
+        "IOGURT",
+        "(7)"
+      ],
+      "allergens": [
+        7,
+        10
+      ],
+      "raw_text": "PATATA I VERDURA. POLLASTRE AL CURRY (10) I AMANIDA. IOGURT. (7)"
+    },
+    {
+      "date": 16,
+      "weekday": "Dimecres",
+      "holiday": false,
+      "items": [
+        "LLENTIES ESTOFADES",
+        "PASTA AMB SALSA DE TOMÀQUET (1) I CRUDITES DE PASTANAGA",
+        "FRUITA"
+      ],
+      "allergens": [
+        1
+      ],
+      "raw_text": "LLENTIES ESTOFADES. PASTA AMB SALSA DE TOMÀQUET (1) I CRUDITES DE PASTANAGA. FRUITA."
+    },
+    {
+      "date": 17,
+      "weekday": "Dijous",
+      "holiday": false,
+      "items": [
+        "CREMA DE LLEGUMS (9)",
+        "PEIX AL FORN (7) I AMANIDA",
+        "FRUITA"
+      ],
+      "allergens": [
+        7,
+        9
+      ],
+      "raw_text": "CREMA DE LLEGUMS (9). PEIX AL FORN (7) I AMANIDA. FRUITA."
+    },
+    {
+      "date": 18,
+      "weekday": "Divendres",
+      "holiday": false,
+      "items": [
+        "CENTRE D’INTERÈS"
+      ],
+      "allergens": [],
+      "raw_text": "CENTRE D’INTERÈS"
+    },
+    {
+      "date": 21,
+      "weekday": "Dilluns",
+      "holiday": false,
+      "items": [
+        "SOPA DE NADAL (1-9)",
+        "CANELONS DE POLLASTRE (1-7)",
+        "FRUITA I TORRONS (1-3-7-8)"
+      ],
+      "allergens": [],
+      "raw_text": "SOPA DE NADAL (1-9). CANELONS DE POLLASTRE (1-7). FRUITA I TORRONS (1-3-7-8)."
+    },
+    {
+      "date": 22,
+      "weekday": "Dimarts",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 23,
+      "weekday": "Dimecres",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 24,
+      "weekday": "Dijous",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 25,
+      "weekday": "Divendres",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 28,
+      "weekday": "Dilluns",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 29,
+      "weekday": "Dimarts",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 30,
+      "weekday": "Dimecres",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA"
+    },
+    {
+      "date": 31,
+      "weekday": "Dijous",
+      "holiday": true,
+      "items": [],
+      "allergens": [],
+      "raw_text": "FESTA MENÚ: 2026"
+    }
+  ]
+}
