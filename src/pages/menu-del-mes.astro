@@ -11,27 +11,15 @@ const page = await getEntry('pages', 'menu-del-mes');
 if (!page) throw new Error('Pàgina no trobada');
 const { Content } = await render(page);
 
-// Menú actual (menjador.*) + els menús ja rebuts dels mesos següents (menjador-YYYY-MM.*), en ordre cronològic.
-const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-const readMenuJson = (file: string) => {
-	try {
-		return JSON.parse(fs.readFileSync(path.join(uploadsDir, file), 'utf-8'));
-	} catch {
-		return null; // Sense JSON (extracció no feta o fallida) -> no hi ha dades per al widget.
-	}
-};
-const menus = [
-	{ base: 'menjador', data: readMenuJson('menjador.json') },
-	...fs
-		.readdirSync(uploadsDir)
-		.map((f) => f.match(/^(menjador-\d{4}-\d{2})\.pdf$/)?.[1])
-		.filter((base): base is string => !!base)
-		.sort()
-		.map((base) => ({ base, data: readMenuJson(`${base}.json`) })),
-];
-const menusData = menus.map((m) => m.data).filter(Boolean);
+const menuJsonPath = path.join(process.cwd(), 'public', 'uploads', 'menjador.json');
+let menuData: { month?: string } | null = null;
+try {
+	menuData = JSON.parse(fs.readFileSync(menuJsonPath, 'utf-8'));
+} catch {
+	// Sense JSON (extracció no feta o fallida) -> no hi ha dades per al widget.
+}
 // Belt-and-braces: escape "<" so the JSON can never prematurely close the inline script it is embedded in.
-const menuJson = JSON.stringify(menusData).replace(/</g, '\\u003c');
+const menuJson = JSON.stringify(menuData).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -59,19 +47,19 @@ const menuJson = JSON.stringify(menusData).replace(/</g, '\\u003c');
 
 					<Content />
 					<!-- Cache-busting per assegurar que es veu l'última versió -->
-					{!page.data.amagarImatge && menus.map((m) => (
+					{!page.data.amagarImatge && (
 					<div class="menu-container">
-						<a href={`/uploads/${m.base}.jpg?v=${new Date().getTime()}`} target="_blank" title="Amplia el menú">
+						<a href={`/uploads/menjador.jpg?v=${new Date().getTime()}`} target="_blank" title="Amplia el menú">
 							<img
-								src={`/uploads/${m.base}.jpg?v=${new Date().getTime()}`}
-								alt={`Menú${m.data?.month ? ` de ${m.data.month.toLowerCase()}` : ' del mes'} de l'escola Ítaca`}
+								src={`/uploads/menjador.jpg?v=${new Date().getTime()}`}
+								alt={`Menú${menuData?.month ? ` de ${menuData.month.toLowerCase()}` : ' del mes'} de l'escola Ítaca`}
 							/>
 						</a>
-						<a class="download-link" href={`/uploads/${m.base}.pdf?v=${new Date().getTime()}`} target="_blank">
+						<a class="download-link" href={`/uploads/menjador.pdf?v=${new Date().getTime()}`} target="_blank">
 							Descarrega el PDF del menú
 						</a>
 					</div>
-					))}
+					)}
 				</div>
 				<div class="back-link">
 					<a href="/comissions/menjador">← Torna a la Comissió de Menjador</a>
@@ -94,8 +82,6 @@ const menuJson = JSON.stringify(menusData).replace(/</g, '\\u003c');
 		} catch {
 			return;
 		}
-		// menu-data és una llista amb el menú actual i els següents ja rebuts.
-		const menus = Array.isArray(menu) ? menu : [menu];
 
 		// ?demoDate=YYYY-MM-DD lets us preview any day locally without touching the system clock.
 		const demoDate = new URLSearchParams(location.search).get('demoDate');
@@ -106,11 +92,10 @@ const menuJson = JSON.stringify(menusData).replace(/</g, '\\u003c');
 		const month = today.getMonth() + 1;
 		const year = today.getFullYear();
 
-		// Cap menú és d'aquest mes (JSON no refrescat, o demoDate en un altre mes) -> el widget queda amagat.
-		const current = menus.find((m) => m && m.month_number === month && m.year === year && Array.isArray(m.days));
-		if (!current) return;
+		// El menú no és d'aquest mes (JSON no refrescat, o demoDate en un altre mes) -> el widget queda amagat.
+		if (!menu || menu.month_number !== month || menu.year !== year || !Array.isArray(menu.days)) return;
 
-		const entry = current.days.find((d) => d.date === day);
+		const entry = menu.days.find((d) => d.date === day);
 		// No entry (weekend: the grid only has Mon-Fri columns) or a holiday -> stay hidden.
 		if (!entry || entry.holiday || !entry.items || entry.items.length === 0) return;
 

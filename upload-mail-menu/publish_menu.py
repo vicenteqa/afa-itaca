@@ -16,7 +16,6 @@ import email
 import imaplib
 import json
 import os
-import re
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -152,26 +151,13 @@ def current_month():
     return now.year, now.month
 
 
-def pending_paths(year, month):
-    base = os.path.join(UPLOADS_DIR, f"menjador-{year:04d}-{month:02d}")
-    return base + ".pdf", base + ".jpg", base + ".json"
-
-
-def write_menu(pdf_path, image_path, json_path, content, image, menu):
-    with open(pdf_path, "wb") as f:
-        f.write(content)
-    image.save(image_path, format="JPEG", quality=85, optimize=True)
-    if menu is not None:
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(menu, f, ensure_ascii=False, indent=2)
-    print(f"Menú desat a {pdf_path}")
+def next_month(year, month):
+    return (year + 1, 1) if month == 12 else (year, month + 1)
 
 
 def store_incoming(content):
-    """Save a freshly received menu: live if it's for the current
-    month, as a pending menjador-YYYY-MM.* set if it's for a future
-    month (so the menu in use isn't replaced ahead of time), and rejected if
-    the month can't be read or is already past."""
+    """Replace the live menu with a freshly received one. It's rejected if the
+    month can't be read or isn't the current or the next one."""
     os.makedirs(UPLOADS_DIR, exist_ok=True)
     image = render_first_page(content)
 
@@ -189,40 +175,14 @@ def store_incoming(content):
 
     key = (menu["year"], menu["month_number"]) if menu and menu.get("year") and menu.get("month_number") else None
     if key is None:
-        # Sense mes/any no podem saber on va: millor fallar (workflow en vermell) que trepitjar el menú en ús.
+        # Sense mes/any no podem saber de quan és: millor fallar (workflow en vermell) que trepitjar el menú en ús.
         sys.exit("Error: no s'ha pogut llegir el mes/any del menú. No es publica res.")
-    if key < current_month():
-        sys.exit(f"Error: el menú és de {key[1]:02d}/{key[0]}, un mes ja passat. No es publica res.")
+    current = current_month()
+    if key not in (current, next_month(*current)):
+        sys.exit(f"Error: el menú és de {key[1]:02d}/{key[0]}, i només s'accepta el del mes en curs o el següent. No es publica res.")
 
-    if key > current_month():
-        pdf, img, js = pending_paths(*key)
-        print(f"Menú de {key[1]:02d}/{key[0]}: es guarda com a pendent fins que arribi el mes.")
-    else:
-        pdf, img, js = PDF_PATH, IMAGE_PATH, JSON_PATH
-        print(f"Menú de {key[1]:02d}/{key[0]}: es publica ara.")
-    write_menu(pdf, img, js, content, image, menu)
-
-
-def promote_pending():
-    """Make the most recent pending menu whose month has arrived the live one,
-    and drop every pending menu that is now stale."""
-    today = current_month()
-    found = []
-    for name in os.listdir(UPLOADS_DIR):
-        m = re.fullmatch(r"menjador-(\d{4})-(\d{2})\.pdf", name)
-        if m:
-            found.append((int(m.group(1)), int(m.group(2))))
-    due = sorted(k for k in found if k <= today)
-    if due:
-        pdf, img, js = pending_paths(*due[-1])
-        for src, dst in ((pdf, PDF_PATH), (img, IMAGE_PATH), (js, JSON_PATH)):
-            if os.path.exists(src):
-                os.replace(src, dst)
-        print(f"Menú pendent de {due[-1][1]:02d}/{due[-1][0]} promogut a menú actual.")
-        for k in due[:-1]:
-            for path in pending_paths(*k):
-                if os.path.exists(path):
-                    os.remove(path)
+    print(f"Menú de {key[1]:02d}/{key[0]}: es publica ara.")
+    write_menu(PDF_PATH, IMAGE_PATH, JSON_PATH, content, image, menu)
 
 
 def main():
@@ -234,8 +194,6 @@ def main():
         print("Cap correu nou amb un PDF adjunt.")
     else:
         store_incoming(content)
-
-    promote_pending()
 
 
 if __name__ == "__main__":

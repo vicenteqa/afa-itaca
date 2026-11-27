@@ -11,16 +11,16 @@ Envia un correu amb el menú adjunt en **format PDF** (les imatges s'ignoren) a:
 
 ## Quan s'ha d'enviar?
 
-Entre el **dia 25 del mes** i el **dia 5 del mes següent**. El sistema comprova si hi ha correus nous un cop al dia, cap a les 9-10 del matí (hora de Madrid).
+**Abans de l'últim dia del mes** (o aquell mateix dia al matí). El sistema comprova el correu **un sol cop al mes**, la tarda de l'**últim dia** (pot endarrerir-se unes hores).
 
-- Si el menú és del **mes següent**, es publica de seguida a la web **al costat del menú actual**, perquè les famílies el puguin consultar amb antelació.
-- El **dia 1**, el menú vell s'elimina automàticament i el nou passa a ser l'únic.
-- Si el menú és del mes en curs, substitueix l'actual.
-- El sistema llegeix el mes que apareix al PDF. Si és d'un **mes ja passat** o no s'hi pot llegir, **no es publica** i cal tornar-lo a enviar corregit.
+- El menú nou substitueix directament el del mes que s'acaba.
+- Només es processa l'**últim correu no llegit**.
+- El sistema llegeix el mes que apareix al PDF. Només s'accepta el del mes en curs o el següent; si no ho és o no es pot llegir, **no es publica** i cal tornar-lo a enviar corregit.
+- Si l'envies més tard, cal demanar que s'executi el procés manualment.
 
 ## Has detectat un error?
 
-Torna a enviar el menú corregit dins del marge de dies (25-5) i es substituirà automàticament.
+Torna a enviar el menú corregit. Si el procés ja s'ha executat, cal demanar que s'executi manualment.
 
 ## Què necessitem de tu?
 
@@ -28,8 +28,8 @@ La **teva adreça de correu** des de la qual enviaràs els menús. Només es pro
 
 ## El menú no s'ha actualitzat?
 
-- Comprova que l'has enviat des de l'adreça autoritzada i dins del període (dies 25-5)
-- Recorda que pot trigar fins a 24 hores
+- Comprova que l'has enviat des de l'adreça autoritzada i abans de la tarda de l'últim dia del mes
+- Si l'has enviat més tard, demana que s'executi el procés manualment
 
 ---
 
